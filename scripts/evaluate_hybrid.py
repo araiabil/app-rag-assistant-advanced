@@ -1,6 +1,4 @@
-python3 -m pytest -q
-python3 -m scripts.evaluate_hybridpython3 -m pytest -q
-python3 -m scripts.evaluate_hybrid"""Compare the hybrid pipeline with BM25 and append an evaluation report."""
+"""Compare the hybrid pipeline with BM25 and append an evaluation report."""
 
 import argparse
 import json

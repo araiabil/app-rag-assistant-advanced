@@ -305,3 +305,46 @@ Latency is one sequential local pass excluding model loading, indexing and gener
 | Regression query | Metric(s) | Relevant | BM25 top 3 | Hybrid top 3 |
 |---|---|---|---|---|
 | None | — | — | — | — |
+
+## Hybrid measurement run — 2026-12-14T16:49:32+00:00
+
+Python 3.13.9; 36 in-scope and 15 out-of-scope queries; top-k=3; 10,000 paired topic-cluster bootstrap replicates, seed 20261214.
+
+Embedding: `sentence-transformers/all-MiniLM-L6-v2`; reranker: `cross-encoder/ms-marco-MiniLM-L-6-v2`; cross-encoder minimum logit: -8.00; candidate limit: 12. Baseline is current BM25 with stop-word filtering; hybrid combines enhanced BM25 and vector retrieval using reciprocal rank fusion, then reranks and filters.
+
+| Input | SHA-256 |
+|---|---|
+| `data/documents.json` | `f8af6af4d117cbb4cbb3b8a6eb84f5cb55bd7dceb010e937d3a9ff7f41dc30c3` |
+| `data/evaluation.json` | `2b9db290bdff01032b4628a1bee564e858ee776631cc54d78539e13852f48a76` |
+| `data/out_of_scope.json` | `800639190221a271b591eb1216c6ca0b7db2b2224bdce337eb396f5c35704008` |
+| `rag/retrieval.py` | `8458a01242ede76084dcede69a8dd3ae43ea08f63c17d4b2425ec8e94345bb0d` |
+| `rag/hybrid.py` | `5ce4a2621787330a8a9ebc11e27a9a971d1f313e67862f54d5231dd4932bf080` |
+| `scripts/evaluate.py` | `ce22097ad288d07614d414d9365487793f8d44370c1533be154e9c0c59441125` |
+| `scripts/evaluate_hybrid.py` | `648b5e1c69364f00ea156139bfe81d0f6aa5e3e8d87b9447844df913e49d195a` |
+
+| Condition | n | Mode | Hit@1 | Recall@3 |
+|---|---:|---|---:|---:|
+| all | 36 | BM25 | 69.44% | 83.33% |
+| all | 36 | hybrid + reranker | 100.00% | 100.00% |
+| standard | 12 | BM25 | 100.00% | 100.00% |
+| standard | 12 | hybrid + reranker | 100.00% | 100.00% |
+| terminology | 12 | BM25 | 33.33% | 58.33% |
+| terminology | 12 | hybrid + reranker | 100.00% | 100.00% |
+| typo | 12 | BM25 | 75.00% | 91.67% |
+| typo | 12 | hybrid + reranker | 100.00% | 100.00% |
+
+| Metric | Absolute change (pp) | Relative change | 95% relative CI |
+|---|---:|---:|---:|
+| hit@1 | +30.56 | 44.00% | [24.14%, 71.43%] |
+| recall@3 | +16.67 | 20.00% | [9.09%, 33.33%] |
+
+| Mode | Out-of-scope false-match rate | False-match IDs | p50 latency (ms) | p95 latency (ms) |
+|---|---:|---|---:|---:|
+| BM25 | 66.67% | o03, o05, o06, o07, o08, o09, o10, o11, o14, o15 | 0.01 | 0.02 |
+| hybrid + reranker | 46.67% | o05, o06, o07, o08, o09, o10, o14 | 13.92 | 17.68 |
+
+Latency is one sequential local pass excluding model loading, indexing and generation; not a production benchmark. False-match rate is the fraction of questions with no complete answer in the corpus that return any passage; some may have related context. Bootstrap uncertainty and benchmark construction limitations remain as described above; these are synthetic development sets, not independent holdouts.
+
+| Regression query | Metric(s) | Relevant | BM25 top 3 | Hybrid top 3 |
+|---|---|---|---|---|
+| None | — | — | — | — |
