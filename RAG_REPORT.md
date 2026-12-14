@@ -71,11 +71,6 @@ adjustment for tuning. An observed gain cannot establish production performance.
 Search latency is one sequential local pass excluding model loading, indexing,
 and LLM generation, not an end-to-end capacity benchmark.
 
-The prior customer-support experiments are retained in
-[HISTORICAL_SUPPORT_REPORT.md](HISTORICAL_SUPPORT_REPORT.md) for traceability.
-Those measurements use a different corpus and must not be presented as results
-for application security policies.
-
 ## Reproduce
 
 See [README.md](README.md) for installation, model downloads, and starting the
