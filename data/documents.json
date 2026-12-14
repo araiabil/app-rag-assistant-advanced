@@ -1,0 +1,14 @@
+[
+  {"id":"authentication","text":"Fictional policy ASP-01 — Authentication: Administrative application accounts must use multifactor authentication. The application owner must review exemptions with the security team before granting access."},
+  {"id":"authorization","text":"Fictional policy ASP-02 — Authorization: Application owners must grant least-privilege access based on job responsibilities and review privileged permissions quarterly."},
+  {"id":"secrets","text":"Fictional policy ASP-03 — Secrets management: Teams must store application credentials in the approved secret manager, not in source code or configuration committed to a repository."},
+  {"id":"vulnerability","text":"Fictional policy ASP-04 — Vulnerability management: Teams must record identified security vulnerabilities, assign an owner, and prioritize remediation according to risk. Document exceptions with the security team."},
+  {"id":"dependencies","text":"Fictional policy ASP-05 — Third-party dependencies: Teams must inventory external libraries and scan dependencies for known vulnerabilities before production release and after material updates."},
+  {"id":"code-review","text":"Fictional policy ASP-06 — Code review: Changes to production application code require review and approval by another qualified engineer before merging."},
+  {"id":"security-testing","text":"Fictional policy ASP-07 — Security testing: Applications must undergo security testing before a major release. Testing scope and results must be documented and reviewed by the application owner."},
+  {"id":"incident","text":"Fictional policy ASP-08 — Incident reporting: Staff must promptly notify the security incident response team when they suspect an application security incident. Preserve relevant evidence and avoid sharing it publicly."},
+  {"id":"logging","text":"Fictional policy ASP-09 — Audit logging: Applications must record administrative actions and authentication failures in centralized audit logs. Logs must not include passwords or secret values."},
+  {"id":"encryption","text":"Fictional policy ASP-10 — Encryption in transit: Applications must protect sensitive data sent over networks using approved encrypted transport protocols."},
+  {"id":"data-protection","text":"Fictional policy ASP-11 — Data protection: Teams must classify sensitive application data and restrict access to authorized users. Do not copy production personal data into test environments without approval."},
+  {"id":"deployment","text":"Fictional policy ASP-12 — Deployment: Production deployments must use the approved automated release pipeline. Emergency changes require a documented follow-up review by the application owner."}
+]

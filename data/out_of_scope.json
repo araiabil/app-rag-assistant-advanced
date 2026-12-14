@@ -1,0 +1,17 @@
+[
+  {"id":"o01","query":"What is the capital of France?"},
+  {"id":"o02","query":"What is the recipe for chocolate cake?"},
+  {"id":"o03","query":"What is our company's parental leave policy?"},
+  {"id":"o04","query":"What is the employee travel reimbursement limit?"},
+  {"id":"o05","query":"What are the exact deadlines for fixing critical vulnerabilities?"},
+  {"id":"o06","query":"Which vendor is our approved secret manager?"},
+  {"id":"o07","query":"What is the security incident response team's phone number?"},
+  {"id":"o08","query":"How long must audit logs be retained?"},
+  {"id":"o09","query":"Does the policy require annual penetration tests?"},
+  {"id":"o10","query":"What encryption algorithms and versions are approved?"},
+  {"id":"o11","query":"Who is the chief information security officer?"},
+  {"id":"o12","query":"What is the fine for violating GDPR?"},
+  {"id":"o13","query":"How do I reset my email password?"},
+  {"id":"o14","query":"Which cloud provider hosts our production applications?"},
+  {"id":"o15","query":"When does my security training certificate expire?"}
+]
